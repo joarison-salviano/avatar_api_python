@@ -1,0 +1,46 @@
+import json
+import requests
+
+def personagens():
+
+    url = "https://last-airbender-api.fly.dev/api/v1/characters"
+
+    resposta = requests.get(url)
+
+    return resposta.json()
+
+dados = personagens()
+
+from deep_translator import GoogleTranslator
+
+def traduzir(texto):
+    return GoogleTranslator(
+        source="auto",
+        target="pt"
+    ).translate(texto)
+
+for personagem in dados:
+    nome = traduzir(
+        personagem["name"]
+    )
+
+    afiliacao = traduzir(
+    personagem.get(
+        "affiliation",
+        "Sem afiliação"
+        )
+    )
+    
+    aliados = personagem.get(
+        "allies", []
+    )
+
+    inimigos = personagem.get(
+        "enemies", []
+    )
+    
+    print(f"Nome: {nome}")
+    print(f"Afiliação: {afiliacao}")
+    print(f"Aliados: {aliados}")
+    print(f"Inimigos: {inimigos}")
+    print()
